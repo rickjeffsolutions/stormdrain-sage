@@ -1,0 +1,111 @@
+# stormdrain-sage .gitignore
+# started this project in like feb 2024 and honestly the __pycache__ situation
+# has never recovered. don't ask.
+
+# python garbage
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# the __pycache__ that has been haunting us since january 2024
+# TODO: figure out why celery keeps regenerating this even after clean
+src/ingest/__pycache__/
+workers/__pycache__/
+api/ms4/__pycache__/
+
+# virtual envs — different team members use different names, qué desastre
+venv/
+.venv/
+env/
+.env
+.env.*
+!.env.example
+.envrc
+
+# parcel data exports — these are HUGE and also sometimes have PII
+# do NOT commit these, Reginald already made this mistake in March (PR #204)
+exports/parcels/
+exports/billing/
+data/raw/parcel_*.csv
+data/raw/parcel_*.geojson
+data/raw/parcel_*.shp
+data/raw/parcel_*.dbf
+data/raw/parcel_*.shx
+data/raw/parcel_*.prj
+*.parcel_export
+scratch_parcels/
+
+# EPA draft XMLs — never commit draft submissions, only finals go in /submissions/
+epa_drafts/
+drafts/ms4/*.xml
+drafts/ms4/*.xml.bak
+# 不要提交这些 — Fatima will lose her mind
+tmp_epa_*.xml
+*_DRAFT_*.xml
+*_draft_*.xml
+
+# IDE stuff
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# local dev configs that differ per machine
+local_settings.py
+local_config.yaml
+config.local.*
+db_local.json
+
+# logs — we log a LOT because municipalities demand audit trails
+logs/
+*.log
+*.log.*
+celery_beat_schedule
+
+# uploaded docs from the permit intake form
+# these end up in S3 anyway, no reason to have them locally committed
+media/uploads/
+media/permits/
+static/collected/
+
+# test fixtures with real address data — CR-2291 still open on this
+tests/fixtures/real_addresses/
+tests/data/live_parcels/
+
+# build artifacts
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# coverage
+.coverage
+htmlcov/
+coverage.xml
+
+# node (frontend billing dashboard)
+node_modules/
+.npm/
+frontend/dist/
+frontend/.parcel-cache/
+
+# terraform state — do not ever commit this
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# misc stuff that shouldn't be here but keeps appearing
+*.bak
+*.tmp
+*.orig
+todo_personal.txt
+notes_for_self*.txt
+# остановись — не коммить заметки снова
